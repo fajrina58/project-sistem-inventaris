@@ -9,12 +9,24 @@ class Book extends Model
 {
     use HasFactory;
 
-    // Mengizinkan semua kolom diisi secara massal
-    protected $guarded = ['id'];
+    protected $fillable = [
+        'judul',
+        'penulis',
+        'penerbit',
+        'category_id',
+        'harga',
+        'stok',
+    ];
 
     // Relasi: Satu buku milik satu kategori
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    // Relasi: Satu buku memiliki banyak histori pergerakan stok
+    public function stockMovements()
+    {
+        return $this->hasMany(StockMovement::class);
     }
 }

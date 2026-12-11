@@ -9,8 +9,9 @@ class Category extends Model
 {
     use HasFactory;
 
-    // Baris ini yang menyelesaikan error-nya
-    protected $guarded = [];
+    protected $fillable = [
+        'nama_kategori',
+    ];
 
     public function books()
     {
